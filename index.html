@@ -37,6 +37,14 @@
     </style>
   </head>
   <body class="bg-[#F0FDF4] pb-32">
+    <!-- Spinner-->
+    <div
+      id="spinner"
+      class="fixed inset-0 flex items-center justify-center bg-white bg-opacity-70 z-50 hidden"
+    >
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+
     <!-- Header -->
     <header>
       <div class="navbar bg-base-100 shadow-sm bg-[#15803D] text-white">
@@ -150,12 +158,22 @@
           <!-- card display -->
         </div>
 
+        <!-- Modal -->
+        <dialog id="plantModal" class="modal">
+          <div class="modal-box">
+            <div id="modal-content"></div>
+            <div class="modal-action">
+              <form method="dialog">
+                <button class="btn">Close</button>
+              </form>
+            </div>
+          </div>
+        </dialog>
+
         <!-- history section -->
         <div class="lg:w-2/12 w-full">
           <div class="bg-white w-full rounded-lg p-4">
-            <h2 class="text-xl font-bold text-[#1F2937] mb-2">
-              Choose Your Trees
-            </h2>
+            <h2 class="text-xl font-bold text-[#1F2937] mb-2">Your Cart</h2>
             <div>
               <div
                 id="card-history"
@@ -243,13 +261,13 @@
 
     <!-- footer section -->
     <footer class="bg-[#166534] py-24">
-      <div class="container mx-auto flex items-center justify-center flex-col">
+      <div
+        class="container mx-auto flex items-center justify-center flex-col px-5"
+      >
         <h2 class="font-semibold text-2xl text-white mb-5">
           Plant a Tree Today
         </h2>
-        <div
-          class="card bg-base-100 w-full max-w-lg shrink-0 shadow-2xl bg-[#15803D]"
-        >
+        <div class="card w-full max-w-lg shadow-xl bg-[#15803D]">
           <div class="card-body">
             <fieldset class="fieldset space-y-2">
               <input type="text" class="input w-full" placeholder="Your Name" />
