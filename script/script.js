@@ -41,30 +41,81 @@ displayPlants = (plants) => {
 
   plants.forEach((plant) => {
     plantsContainer.innerHTML += `
-     <div class="p-4 rounded-lg bg-white">
-            <img src="${plant.image}" alt="" class="rounded-lg w-[320px] h-[187px] bg-cover" />
-            <div>
-              <h3 class="text-lg font-semibold text-[#1F2937] mt-2">${plant.name}</h3>
-              <p class="text-sm font-normal text-[#1F2937] mb-3">
-              ${plant.description}
-              </p>
-              <div class="flex justify-between items-center mb-4">
-                <button class="btn rounded-full bg-[#DCFCE7] text-[#15803D]">
-                  Fruit Tree
-                </button>
-                <p class="text-lg font-bold">৳ ${plant.price}</p>
-              </div>
-            </div>
-            <button
-              class="btn rounded-full w-full font-bold text-white bg-[#15803D]"
-            >
-              Add to Cart
-            </button>
-          </div>
+     <div class="card bg-base-100 w-full shadow-sm">
+  <figure class="px-4 pt-4">
+    <img
+      src="${plant.image}"
+      alt="Shoes" class="h-46 w-full object-cover rounded-lg"/>
+  </figure>
+  <div class="card-body">
+    <h2 class="card-title">${plant.name}</h2>
+    <p>${plant.description}</p>
+     <div class="card-actions justify-between">
+      <div class="px-3 py-2 rounded-full bg-[#DCFCE7]">${plant.category}</div>
+      <div class="font-semibold text-xl">৳ <span>${plant.price}</span> </div>
+    </div>
+    <div class="card-actions justify-end">
+      <button class="btn rounded-full bg-[#15803D] text-white w-full">Add to Cart</button>
+    </div>
+  </div>
+</div>
     
     `;
   });
 };
+
+// bookmark section
+
+const cardContainer = document.getElementById("card-container");
+const cardHistory = document.getElementById("card-history");
+const totalBalanceEl = document.getElementById("total-balance");
+const historyCard = document.querySelectorAll(".history-card");
+
+let totalBalance = 0;
+
+cardContainer.addEventListener("click", (e) => {
+  if (e.target.localName === "button") {
+    const parent = e.target.closest(".card-body");
+
+    const title = parent.querySelector(".card-title").innerText;
+    const price = parent.querySelector("span").innerText;
+
+    const convertPrice = parseFloat(price);
+
+    cardHistory.innerHTML += `
+    
+     <div class="history-card  w-full p-5 rounded-lg bg-[#F0FDF4] flex items-center justify-between">
+     <div>
+       <p class="font-semibold">${title}</p>
+       <p class="font-normal text-[#1F293760] text-lg">${price}</p>
+     </div>
+     <button class="text-[#8C8C8C]">
+     <i class="fa-solid fa-xmark"></i>
+     </button>
+                  
+      </div>
+
+    
+    `;
+
+    totalBalance += convertPrice;
+    totalBalanceEl.innerText = totalBalance;
+  }
+});
+
+// delete history
+cardHistory.addEventListener("click", (e) => {
+  if (e.target.closest("button")) {
+    const item = e.target.closest(".history-card");
+
+    const itemPrice = parseInt(item.childNodes[1].childNodes[3].innerText);
+
+    totalBalance -= itemPrice;
+    totalBalanceEl.innerText = totalBalance;
+
+    item.remove();
+  }
+});
 
 loadCategory();
 loadPlantByCategory("1");

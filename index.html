@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Gree Earth Web Portal</title>
-
+    <!-- font awesome cdn -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <!-- tailwind and daisyUI -->
     <link
       href="https://cdn.jsdelivr.net/npm/daisyui@5"
@@ -151,13 +158,26 @@
             </h2>
             <div>
               <div
-                class="w-full p-4 flex justify-between items-center bg-[#F0FDF4] rounded-lg"
+                id="card-history"
+                class="w-full flex justify-between rounded-lg flex-col items-start gap-3"
               >
-                <div>
+                <!-- 
+              <div>
                   <p class="font-semibold">Title</p>
                   <p class="font-normal text-[#1F293760] text-lg">500 X 1</p>
-                </div>
-                X
+                </div> 
+                
+                -->
+              </div>
+
+              <div
+                class="mt-4 flex items-center justify-between border-t-2 border-[#1F293760] py-2 font-semibold"
+              >
+                <span>Total</span>
+                <p>
+                  ৳
+                  <span id="total-balance">0</span>
+                </p>
               </div>
             </div>
           </div>
