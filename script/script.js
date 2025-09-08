@@ -70,7 +70,7 @@ displayPlants = (plants) => {
             ${plant.name}
           </h2>
           <p>${plant.description}</p>
-          <div class="card-actions justify-between">
+          <div class="card-actions justify-between py-2">
             <div class="px-3 py-2 rounded-full bg-[#DCFCE7] card-category">${plant.category}</div>
             <div class="font-semibold text-xl">৳ <span>${plant.price}</span></div>
           </div>
@@ -95,7 +95,7 @@ cardContainer.addEventListener("click", (e) => {
   if (e.target.localName === "button") {
     const parent = e.target.closest(".card-body");
 
-    const title = parent.querySelector(".card-category").innerText;
+    const title = parent.querySelector(".card-title").innerText;
     const price = parent.querySelector("span").innerText;
 
     const convertPrice = parseFloat(price);
@@ -105,7 +105,8 @@ cardContainer.addEventListener("click", (e) => {
      <div class="history-card  w-full p-5 rounded-lg bg-[#F0FDF4] flex items-center justify-between">
      <div>
        <p class="font-semibold">${title}</p>
-       <p class="font-normal text-[#1F293760] text-lg">${price}</p>
+      <p class="font-normal text-[#1F293760] text-lg">৳ <span>${price}</span> </p>
+       
      </div>
      <button class="text-[#8C8C8C]">
      <i class="fa-solid fa-xmark"></i>
@@ -126,7 +127,9 @@ cardHistory.addEventListener("click", (e) => {
   if (e.target.closest("button")) {
     const item = e.target.closest(".history-card");
 
-    const itemPrice = parseInt(item.childNodes[1].childNodes[3].innerText);
+    const itemPrice = parseInt(
+      item.childNodes[1].childNodes[3].childNodes[1].innerText
+    );
 
     totalBalance -= itemPrice;
     totalBalanceEl.innerText = totalBalance;
